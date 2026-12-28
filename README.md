@@ -8,14 +8,17 @@ Windows install: coming soon.
 
 ![A firefight in the Rail Yard](pictures/fight.gif)
 
-## What it's about
+## What makes it different: training wheels for your aim
 
-Every shooter comes down to one habit: keeping your crosshair where the next enemy will be. Trigger Line teaches exactly that. The crosshair only moves left and right, so you never fight with up and down.
+Every shooter comes down to one habit, **crosshair placement**: keeping your crosshair where the next enemy will appear. It's hard to learn, because most games make you manage height, recoil and movement all at once.
 
-- **From the hip**, you aim at the body. It's quick and forgiving.
-- **Through your sights**, you aim at head height and only headshots count. It's harder, and it does 75% more damage.
+Trigger Line locks the vertical axis. Your crosshair only moves left and right and always sits at the right height, so you can practice where to aim before anything else. Then you take that habit to any other shooter.
 
-Get used to that here and you take it with you to other games.
+- **Up and down is handled for you.** Recoil and spread only push sideways too, so a miss is always something you can see and fix.
+- **Two steps of difficulty.** From the hip you aim at the body, which is quick and forgiving. Through your sights the crosshair sits at head height and only headshots count, for 75% more damage.
+- **You learn from every death.** The view turns once to a red outline of where the shot came from.
+- **Glowing lines lead to your squad.** Stay close to a teammate and you both reload and recover faster.
+- **Made to be relaxed.** Bots at three difficulty levels, short matches, and a goat.
 
 ## Four ways to play
 
