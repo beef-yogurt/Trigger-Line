@@ -1,10 +1,10 @@
-# Trigger Line
+![Trigger Line](pictures/banner.png)
 
 A third-person shooter for people who are new to shooters, or who just want to have fun without getting too competitive.
 
-### [Play in your browser](https://claude.ai/artifact/HHBpzUQbpSkwTNpz8dBs2s)
+### [Play in your browser](https://trigger-line-production.up.railway.app)
 
-### [Install on Windows](https://github.com/beef-yogurt/Trigger-Line/releases)
+Apps for Windows, Mac, Linux and Android are coming to this page.
 
 ![A firefight in the Rail Yard](pictures/fight.gif)
 
@@ -23,7 +23,7 @@ Trigger Line locks the vertical axis. Your crosshair only moves left and right a
 ## Play with bots, friends, or both
 
 - **On your own:** press Play and you are in a match with bots.
-- **With friends (coming soon):** press Friends, open a room, and share the five-letter code or the link. Bots fill the empty places, and nobody needs an account.
+- **With friends:** press Friends, open a room, and share the five-letter code or the link. Bots fill the empty places, and nobody needs an account.
 
 ## Four ways to play
 
@@ -31,10 +31,16 @@ Trigger Line locks the vertical axis. Your crosshair only moves left and right a
 | --- | --- |
 | Team Deathmatch | Six a side. First squad to 40 takedowns |
 | King of the Hill | Hold the marked ground for 90 seconds. It moves around the map |
-| Yard Goat | Carry the goat for 90 seconds. It has other plans |
+| Yard Goat | Carry the goat for 90 seconds in all. It's yours until someone brings you down |
 | Free-for-All | Eight soldiers, everyone for themselves. First to 15 |
 
-![The goat](pictures/goat.gif)
+![Carrying the goat](pictures/carry.gif)
+
+## Move without stopping
+
+Run at a wall, a crate or a barrel and you go straight over it, one hand on top, and keep running.
+
+![Vaulting over barrels](pictures/vault.gif)
 
 ## Smoke that fills the space
 
@@ -64,4 +70,4 @@ Works with keyboard and mouse, a controller, or touch on a phone.
 
 This page shows the game. Its source is not published here.
 
-Copyright 2026 beef-yogurt. All rights reserved. Sound effects from [soundza.com](https://soundza.com).
+Copyright 2026 beef-yogurt. All rights reserved. Sound effects from [soundza.com](https://soundza.com) and [Pixabay](https://pixabay.com). Lettering: Archivo, SIL Open Font License.
