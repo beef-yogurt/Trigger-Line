@@ -4,7 +4,7 @@ A third-person shooter for people who are new to shooters, or who just want to h
 
 ### [Play in your browser](https://claude.ai/artifact/HHBpzUQbpSkwTNpz8dBs2s)
 
-Windows install: coming soon.
+### [Install on Windows](https://github.com/beef-yogurt/Trigger-Line/releases)
 
 ![A firefight in the Rail Yard](pictures/fight.gif)
 
@@ -19,6 +19,11 @@ Trigger Line locks the vertical axis. Your crosshair only moves left and right a
 - **You learn from every death.** The view turns once to a red outline of where the shot came from.
 - **Glowing lines lead to your squad.** Stay close to a teammate and you both reload and recover faster.
 - **Made to be relaxed.** Bots at three difficulty levels, short matches, and a goat.
+
+## Play with bots, friends, or both
+
+- **On your own:** press Play and you are in a match with bots.
+- **With friends (coming soon):** press Friends, open a room, and share the five-letter code or the link. Bots fill the empty places, and nobody needs an account.
 
 ## Four ways to play
 
