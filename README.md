@@ -4,7 +4,13 @@ A third-person shooter for people who are new to shooters, or who just want to h
 
 ### [Play in your browser](https://trigger-line-production.up.railway.app)
 
-Apps for Windows, Mac, Linux and Android are coming to this page.
+### Download
+
+| Windows | Mac | Linux | Android |
+| --- | --- | --- | --- |
+| [Installer](https://github.com/beef-yogurt/Trigger-Line/releases/latest/download/TriggerLine-Setup.exe) | [Apple chip](https://github.com/beef-yogurt/Trigger-Line/releases/latest/download/TriggerLine-Mac-arm64.dmg) or [Intel](https://github.com/beef-yogurt/Trigger-Line/releases/latest/download/TriggerLine-Mac-x64.dmg) | [AppImage](https://github.com/beef-yogurt/Trigger-Line/releases/latest/download/TriggerLine-Linux.AppImage) | [APK](https://github.com/beef-yogurt/Trigger-Line/releases/latest/download/TriggerLine-Android.apk) |
+
+The apps aren't signed with a paid certificate yet, so your device may warn you the first time. [How to open them](https://github.com/beef-yogurt/Trigger-Line/releases/latest).
 
 ![A firefight in the Rail Yard](pictures/fight.gif)
 
