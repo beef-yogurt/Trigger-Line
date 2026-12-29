@@ -1,0 +1,85 @@
+# Makes the downloads. It fetches the finished game from the live server, builds the Windows, Mac and Linux apps, starts each one, and only then releases them.
+name: Apps
+on:
+  push: { branches: [build] }
+permissions: { contents: write }
+concurrency: { group: apps }
+env: { GH_TOKEN: '${{ github.token }}', GAME: 'https://trigger-line-production.up.railway.app/launcher', CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+jobs:
+  game:
+    runs-on: ubuntu-latest
+    outputs: { version: '${{ steps.v.outputs.version }}', build: '${{ steps.v.outputs.build }}' }
+    steps:
+      - uses: actions/checkout@v5
+      - id: v
+        run: |
+          V=$(cat version.txt); echo "version=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then echo "$V is already out"; echo build=no >> "$GITHUB_OUTPUT"; else echo build=yes >> "$GITHUB_OUTPUT"; fi
+      - name: Fetch exactly this version of the game
+        if: steps.v.outputs.build == 'yes'
+        run: |
+          V=$(cat version.txt)
+          for i in $(seq 1 60); do curl -sf --max-time 60 "$GAME/game.json" -o game.json || true; live=$(jq -r .version game.json 2>/dev/null || true); [ "$live" = "${V%.0}" ] || [ "$live" = "$V" ] && break; echo "live: ${live:-no answer}, waiting for $V"; live=''; sleep 20; done
+          [ -n "$live" ] || { echo "::error::Version $V is not on the server"; exit 1; }
+          curl -sf --retry 5 --max-time 300 "$GAME/$(jq -r .zip game.json)" -o game.zip; echo "$(jq -r .sha256 game.json)  game.zip" | sha256sum -c; mkdir dist; unzip -q game.zip -d dist; test -f dist/index.html
+      - if: steps.v.outputs.build == 'yes'
+        uses: actions/upload-artifact@v4
+        with: { name: game, path: dist, retention-days: 1 }
+  build:
+    needs: game
+    if: needs.game.outputs.build == 'yes'
+    # an Intel Mac: GitHub often has no newer ones free, and it makes the apps for both kinds
+    strategy: { fail-fast: false, matrix: { include: [{ os: windows-latest, as: win }, { os: macos-15-intel, as: mac }, { os: ubuntu-latest, as: linux }] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v5
+        with: { name: game, path: dist }
+      - run: npm ci --no-audit --no-fund
+        working-directory: desktop
+      - if: matrix.as == 'win'
+        run: choco install nsis -y --no-progress
+      - run: node desktop/pack.js ${{ matrix.as }}
+      - name: Install it, start it, remove it (Windows)
+        if: matrix.as == 'win'
+        env: { TL_SMOKE: '500', TL_SMOKE_OUT: '${{ github.workspace }}\smoke.txt' }
+        run: |
+          Start-Process -Wait 'release/TriggerLine-Setup.exe' -ArgumentList '/S'
+          $d = "$env:LOCALAPPDATA\Programs\Trigger Line"
+          if (-not (Test-Path "$d\Trigger Line.exe")) { throw 'not installed' }
+          if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Trigger Line.lnk")) { throw 'no Start menu shortcut' }
+          $p = Start-Process -PassThru -Wait "$d\Trigger Line.exe" -ArgumentList '--enable-unsafe-swiftshader','--ignore-gpu-blocklist'
+          if (Test-Path smoke.txt) { Get-Content smoke.txt }
+          Start-Process -Wait "$d\Uninstall.exe" -ArgumentList '/S'; Start-Sleep 8
+          if (Test-Path "$d\Trigger Line.exe") { throw 'still there after uninstalling' }
+          exit $p.ExitCode
+      - name: Open the disk image and start the app (Mac)
+        if: matrix.as == 'mac'
+        run: |
+          ls -la release; for a in arm64 x64; do hdiutil attach -quiet -nobrowse -mountpoint /tmp/$a release/TriggerLine-Mac-$a.dmg; codesign --verify --deep --strict "/tmp/$a/Trigger Line.app"; lipo -archs "/tmp/$a/Trigger Line.app/Contents/MacOS/Trigger Line"; done; cp -R "/tmp/x64/Trigger Line.app" /tmp/
+          TL_SMOKE=400 TL_SMOKE_OUT="$PWD/smoke.txt" "/tmp/Trigger Line.app/Contents/MacOS/Trigger Line" > run.log 2>&1 || { cat smoke.txt; tail -40 run.log; exit 1; }; cat smoke.txt
+      - name: Start it (Linux)
+        if: matrix.as == 'linux'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq xvfb
+          TL_SMOKE=300 TL_SMOKE_OUT="$PWD/smoke.txt" xvfb-run -a ./release/TriggerLine-Linux.AppImage --appimage-extract-and-run --no-sandbox --enable-unsafe-swiftshader --ignore-gpu-blocklist > run.log 2>&1 || { cat smoke.txt; tail -40 run.log; exit 1; }; cat smoke.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: 'app-${{ matrix.as }}', path: "release/TriggerLine-Setup.exe\nrelease/TriggerLine-Mac-*.dmg\nrelease/TriggerLine-Linux.AppImage", retention-days: 1, compression-level: 0 }
+  release:
+    needs: [game, build]
+    if: always() && needs.game.result == 'success' && (needs.build.result == 'success' || needs.build.result == 'skipped')
+    runs-on: ubuntu-latest
+    env: { V: '${{ needs.game.outputs.version }}', APK: TriggerLine-Android.apk, NAME: Trigger Line }
+    steps:
+      - uses: actions/checkout@v5
+      - if: needs.game.outputs.build == 'yes'
+        uses: actions/download-artifact@v5
+        with: { pattern: app-*, path: out, merge-multiple: true }
+      - name: Release them together, so no download link is ever empty
+        run: |
+          # the Android app is signed in private and can arrive later. Until then the last one stays
+          mkdir -p out; have=$(cat android.txt 2>/dev/null || true); if [ "$have" = "$V" ]; then cp $APK out/; elif [ "${{ needs.game.outputs.build }}" = yes ]; then last=$(gh release view --json tagName -q .tagName); gh release download "$last" -p $APK -D out; printf '\n\n**Android** is still an earlier version. %s follows soon.\n' "$V" >> notes.md; fi
+          ls -la out; if [ "${{ needs.game.outputs.build }}" = yes ]; then [ "$(ls out | wc -l)" = 5 ]; gh release create "v$V" out/* --target main --latest --title "$NAME $V" --notes-file notes.md; elif [ -s "out/$APK" ]; then gh release upload "v$V" "out/$APK" --clobber; gh release edit "v$V" --notes-file notes.md; fi
