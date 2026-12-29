@@ -70,7 +70,7 @@ Pick one of three classes, each with its own weapons and ranks. Playing unlocks 
 
 ![Main menu](pictures/menu.jpg)
 
-Works with keyboard and mouse, a controller, or touch on a phone.
+Works with keyboard and mouse, a controller, or touch on a phone. Two players can share one computer in split screen, on the same team or against each other.
 
 ---
 
