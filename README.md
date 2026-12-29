@@ -28,7 +28,7 @@ Trigger Line locks the vertical axis. Your crosshair only moves left and right a
 
 ## Play with bots, friends, or both
 
-- **On your own:** press Play and you are in a match with bots.
+- **On your own:** press Play, pick a mode and a map, and start a match with bots.
 - **With friends:** press Friends, open a room, and share the five-letter code or the link. Bots fill the empty places, and nobody needs an account.
 
 ## Four ways to play
