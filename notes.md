@@ -37,5 +37,5 @@ The apps aren't signed with a paid certificate yet, so your device may warn you 
 - **A new goat,** with a beard that swings. Pick it up and it's yours until someone brings you down.
 - Vaulting is one smooth motion
 - New logo, with matching lettering across the menus and matches
-- Team Deathmatch, King of the Hill, Yard Goat and Free-for-All on four maps
+- Team Deathmatch, King of the Hill, Yard Goat and Demolition on four maps
 - Keyboard and mouse, a controller, or touch
