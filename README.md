@@ -66,7 +66,7 @@ Each one can be played at any time of day and in several kinds of weather.
 
 ## Make it yours
 
-Pick one of three classes, each with its own weapons and ranks. Playing unlocks attachments, uniforms, hats and end-of-match gestures.
+Pick one of three classes. Assault carries rifles, Recon is the quickest and fights up close, Support is slow with a machine gun. Each has its own launcher and ranks. Playing unlocks attachments, uniforms, hats and end-of-match gestures.
 
 ![Main menu](pictures/menu.jpg)
 
