@@ -54,7 +54,7 @@ Smoke rolls around walls and down hallways. Bullets punch holes in it that you c
 
 ![A smoke grenade going off](pictures/smoke.gif)
 
-## Four maps
+## Eight maps
 
 Each one can be played at any time of day and in several kinds of weather.
 
@@ -63,6 +63,10 @@ Each one can be played at any time of day and in several kinds of weather.
 | ![Rail Yard at golden hour](pictures/rail-yard.jpg) | ![Hollow Station](pictures/hollow-station.jpg) |
 | **Ember Works** | **Cold Store** |
 | ![Ember Works at dusk](pictures/ember-works.jpg) | ![Cold Store](pictures/cold-store.jpg) |
+| **Timber Mill** | **Dust Market** |
+| ![Timber Mill](pictures/timber-mill.jpg) | ![Dust Market](pictures/dust-market.jpg) |
+| **Glass Gardens** | **Broken Wings** |
+| ![Glass Gardens](pictures/glass-gardens.jpg) | ![Broken Wings](pictures/broken-wings.jpg) |
 
 ## Make it yours
 
