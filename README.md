@@ -38,7 +38,7 @@ Trigger Line locks the vertical axis. Your crosshair only moves left and right a
 | Team Deathmatch | Six a side. First squad to 40 takedowns |
 | King of the Hill | Hold the marked ground for 90 seconds. It moves around the map |
 | Yard Goat | Carry the goat for 90 seconds in all. It's yours until someone brings you down |
-| Demolition | Plant the bomb at A or B, or stop them and defuse it. One life a round, first to four rounds |
+| Demolition | Wreckers plant the bomb at A or B, Wardens stop them or defuse it. One life a round, sides switch after four, first to five rounds |
 
 ![Carrying the goat](pictures/carry.gif)
 
