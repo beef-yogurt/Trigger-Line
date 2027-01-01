@@ -62,7 +62,7 @@ Each one can be played at any time of day and in several kinds of weather.
 | --- | --- |
 | ![Rail Yard at golden hour](pictures/rail-yard.jpg) | ![Hollow Station](pictures/hollow-station.jpg) |
 | **Ember Works** | **Cold Store** |
-| ![Ember Works](pictures/ember-works.jpg) | ![Cold Store](pictures/cold-store.jpg) |
+| ![Ember Works at dusk](pictures/ember-works.jpg) | ![Cold Store](pictures/cold-store.jpg) |
 | **Timber Mill** | **Dust Market** |
 | ![Timber Mill](pictures/timber-mill.jpg) | ![Dust Market](pictures/dust-market.jpg) |
 | **Glass Gardens** | **Broken Wings** |
