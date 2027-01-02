@@ -80,4 +80,4 @@ Works with keyboard and mouse, a controller, or touch on a phone. Two players ca
 
 This page shows the game. Its source is not published here.
 
-Copyright 2026 beef-yogurt. All rights reserved. Sound effects from [soundza.com](https://soundza.com) and [Pixabay](https://pixabay.com). Lettering: Archivo, SIL Open Font License.
+Copyright 2026 beef-yogurt. All rights reserved. Sound effects from [soundza.com](https://soundza.com) and [Pixabay](https://pixabay.com). Lettering: Archivo, SIL Open Font License. The moves in the victory and defeat scenes were obtained from [mocap.cs.cmu.edu](http://mocap.cs.cmu.edu). That database was created with funding from NSF EIA-0196217.
